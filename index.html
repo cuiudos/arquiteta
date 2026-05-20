@@ -3,619 +3,454 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Laura Voss | Arquitetura & Design</title>
+  <title>Mariana Reis | Estudante de Arquitetura</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #F5F2EE;
-      --bg2: #EDEAE4;
-      --ink: #1A1815;
-      --ink2: #4A4540;
-      --accent: #B8906A;
-      --accent2: #7A5C3E;
-      --white: #FDFCFB;
-      --line: rgba(26,24,21,0.12);
+      --bg: #F7F4F0; --bg2: #EDE9E3; --ink: #1C1916; --ink2: #5A5450;
+      --accent: #C4956A; --accent2: #8B6340; --green: #4A6741;
+      --white: #FEFCFA; --line: rgba(28,25,22,0.1);
     }
-
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--ink); overflow-x: hidden; }
 
-    body {
-      font-family: 'Jost', sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      overflow-x: hidden;
+    /* NOTICE */
+    .notice-bar {
+      background: var(--ink); color: rgba(255,255,255,0.75);
+      text-align: center; padding: 10px 24px;
+      font-size: .74rem; letter-spacing: .05em;
     }
+    .notice-bar strong { color: var(--accent); }
 
-    /* ── NAV ── */
+    /* NAV */
     nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      position: sticky; top: 0; z-index: 100;
       display: flex; align-items: center; justify-content: space-between;
-      padding: 20px 48px;
-      background: rgba(245,242,238,0.92);
-      backdrop-filter: blur(12px);
+      padding: 18px 60px;
+      background: rgba(247,244,240,0.96); backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--line);
-      transition: padding .3s;
     }
-    .nav-logo {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.3rem; font-weight: 600; letter-spacing: .08em;
-      color: var(--ink); text-decoration: none;
-    }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 500; color: var(--ink); text-decoration: none; }
     .nav-logo span { color: var(--accent); font-style: italic; }
-    .nav-links { display: flex; gap: 32px; list-style: none; }
-    .nav-links a {
-      font-size: .8rem; font-weight: 400; letter-spacing: .12em;
-      text-transform: uppercase; color: var(--ink2);
-      text-decoration: none; transition: color .2s;
-    }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a { font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink2); text-decoration: none; transition: color .2s; }
     .nav-links a:hover { color: var(--accent); }
-    .nav-cta {
-      font-size: .78rem; font-weight: 500; letter-spacing: .12em;
-      text-transform: uppercase; color: var(--white);
-      background: var(--ink); padding: 10px 24px;
-      text-decoration: none; transition: background .2s;
-    }
-    .nav-cta:hover { background: var(--accent); }
+    .nav-badge { font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--green); border: 1px solid var(--green); padding: 6px 16px; }
 
-    /* ── HERO ── */
-    #inicio {
-      min-height: 100vh;
-      display: grid; grid-template-columns: 1fr 1fr;
-      padding-top: 80px;
+    /* HERO */
+    #inicio { min-height: 100vh; display: grid; grid-template-columns: 52% 48%; }
+    .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 80px 56px 80px 80px; }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(196,149,106,.1); border: 1px solid rgba(196,149,106,.28);
+      padding: 7px 18px; font-size: .7rem; letter-spacing: .13em;
+      text-transform: uppercase; color: var(--accent2); margin-bottom: 30px; width: fit-content;
     }
-    .hero-left {
-      display: flex; flex-direction: column; justify-content: center;
-      padding: 80px 48px 80px 80px;
-    }
-    .hero-tag {
-      font-size: .72rem; letter-spacing: .2em; text-transform: uppercase;
-      color: var(--accent); margin-bottom: 24px;
-      display: flex; align-items: center; gap: 12px;
-    }
-    .hero-tag::before {
-      content: ''; width: 32px; height: 1px; background: var(--accent);
-    }
-    .hero-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(3rem, 5vw, 5.5rem); font-weight: 300; line-height: 1.05;
-      color: var(--ink); margin-bottom: 28px;
-    }
+    .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2.6rem,4vw,4.8rem); font-weight: 400; line-height: 1.08; color: var(--ink); margin-bottom: 24px; }
     .hero-title em { font-style: italic; color: var(--accent); }
-    .hero-desc {
-      font-size: 1rem; font-weight: 300; line-height: 1.75;
-      color: var(--ink2); max-width: 440px; margin-bottom: 48px;
-    }
-    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
-    .btn-primary {
-      font-size: .8rem; font-weight: 500; letter-spacing: .1em;
-      text-transform: uppercase; color: var(--white);
-      background: var(--ink); padding: 14px 32px;
-      text-decoration: none; transition: background .25s;
-    }
+    .hero-desc { font-size: .96rem; font-weight: 300; line-height: 1.8; color: var(--ink2); max-width: 450px; margin-bottom: 16px; }
+    .hero-note { background: rgba(74,103,65,.08); border-left: 3px solid var(--green); padding: 13px 18px; font-size: .83rem; color: var(--green); line-height: 1.6; margin-bottom: 40px; max-width: 450px; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 52px; }
+    .btn-primary { font-size: .76rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--white); background: var(--ink); padding: 13px 28px; text-decoration: none; transition: background .25s; }
     .btn-primary:hover { background: var(--accent); }
-    .btn-ghost {
-      font-size: .8rem; font-weight: 400; letter-spacing: .1em;
-      text-transform: uppercase; color: var(--ink);
-      border: 1px solid var(--ink); padding: 14px 32px;
-      text-decoration: none; transition: all .25s;
-    }
+    .btn-ghost { font-size: .76rem; font-weight: 400; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); border: 1px solid rgba(28,25,22,.3); padding: 13px 28px; text-decoration: none; transition: all .25s; }
     .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
-    .hero-stats {
-      margin-top: 60px; display: flex; gap: 48px;
-      border-top: 1px solid var(--line); padding-top: 32px;
-    }
-    .stat-val {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2.2rem; font-weight: 600; color: var(--ink);
-    }
-    .stat-label {
-      font-size: .72rem; letter-spacing: .1em; text-transform: uppercase;
-      color: var(--ink2); margin-top: 4px;
-    }
-    .hero-right {
-      position: relative; overflow: hidden; background: var(--bg2);
-    }
-    .hero-img-wrap {
-      width: 100%; height: 100%;
-      background: linear-gradient(135deg, #D4C4B0 0%, #B8A090 40%, #8A7060 100%);
-      display: flex; align-items: center; justify-content: center;
-    }
-    .hero-img-placeholder {
-      text-align: center; color: rgba(255,255,255,0.5);
-      font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-style: italic;
-    }
-    .hero-badge {
-      position: absolute; bottom: 40px; left: -20px;
-      background: var(--white); padding: 20px 28px;
-      box-shadow: 0 12px 40px rgba(0,0,0,.12);
-    }
-    .hero-badge p { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink2); }
-    .hero-badge strong { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 600; color: var(--accent); }
+    .hero-stats { display: flex; gap: 40px; border-top: 1px solid var(--line); padding-top: 28px; }
+    .stat-val { font-family: 'Playfair Display', serif; font-size: 1.9rem; font-weight: 500; color: var(--ink); }
+    .stat-label { font-size: .67rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink2); margin-top: 3px; }
+    .hero-right { display: grid; grid-template-rows: 60% 40%; overflow: hidden; }
+    .hero-right img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+    .hero-grid2 img { width: 100%; height: 100%; object-fit: cover; }
 
-    /* ── SECTIONS SHARED ── */
-    section { padding: 100px 80px; }
-    .section-tag {
-      font-size: .72rem; letter-spacing: .2em; text-transform: uppercase;
-      color: var(--accent); margin-bottom: 16px;
-      display: flex; align-items: center; gap: 12px;
-    }
-    .section-tag::before { content: ''; width: 28px; height: 1px; background: var(--accent); }
-    .section-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2rem, 3.5vw, 3.5rem); font-weight: 300; line-height: 1.1;
-      color: var(--ink); margin-bottom: 16px;
-    }
-    .section-title em { font-style: italic; color: var(--accent); }
-    .section-sub {
-      font-size: .95rem; font-weight: 300; line-height: 1.7;
-      color: var(--ink2); max-width: 560px; margin-bottom: 60px;
-    }
+    /* STRIP */
+    .quote-strip { background: var(--ink); padding: 36px 80px; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+    .quote-strip blockquote { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-style: italic; color: rgba(255,255,255,.7); max-width: 580px; line-height: 1.5; }
+    .quote-strip blockquote strong { color: var(--accent); font-style: normal; }
+    .strip-links { display: flex; gap: 20px; }
+    .strip-link { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.4); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.18); padding-bottom: 2px; transition: color .2s; }
+    .strip-link:hover { color: var(--accent); }
 
-    /* ── AREAS ── */
-    #areas { background: var(--bg); }
-    .areas-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px;
-    }
-    .area-card {
-      background: var(--bg2); padding: 48px 36px; position: relative;
-      overflow: hidden; cursor: default;
-      transition: transform .3s;
-    }
-    .area-card::after {
-      content: ''; position: absolute; bottom: 0; left: 0;
-      width: 100%; height: 3px; background: var(--accent);
-      transform: scaleX(0); transform-origin: left;
-      transition: transform .35s ease;
-    }
+    /* AREAS */
+    #areas { padding: 96px 80px; background: var(--bg); }
+    .eyebrow { font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; display: flex; align-items: center; gap: 14px; }
+    .eyebrow::before { content:''; width: 26px; height: 1px; background: var(--accent); }
+    .sec-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem,3vw,3rem); font-weight: 400; line-height: 1.15; color: var(--ink); margin-bottom: 10px; }
+    .sec-title em { font-style: italic; color: var(--accent); }
+    .sec-sub { font-size: .9rem; font-weight: 300; line-height: 1.75; color: var(--ink2); max-width: 520px; margin-bottom: 52px; }
+    .areas-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 2px; }
+    .area-card { background: var(--bg2); padding: 44px 32px; position: relative; overflow: hidden; transition: transform .3s; cursor: default; }
+    .area-card::after { content:''; position: absolute; bottom:0; left:0; width:100%; height:3px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .35s; }
     .area-card:hover::after { transform: scaleX(1); }
-    .area-card:hover { transform: translateY(-4px); }
-    .area-icon {
-      font-size: 2rem; margin-bottom: 24px;
-    }
-    .area-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.5rem; font-weight: 400; color: var(--ink); margin-bottom: 12px;
-    }
-    .area-desc { font-size: .88rem; line-height: 1.7; color: var(--ink2); font-weight: 300; }
+    .area-card:hover { transform: translateY(-5px); }
+    .area-icon { font-size: 1.8rem; margin-bottom: 18px; }
+    .area-name { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 400; color: var(--ink); margin-bottom: 10px; }
+    .area-desc { font-size: .84rem; line-height: 1.7; color: var(--ink2); font-weight: 300; }
 
-    /* ── PROJETOS ── */
-    #projetos { background: var(--ink); }
-    #projetos .section-tag { color: var(--accent); }
-    #projetos .section-tag::before { background: var(--accent); }
-    #projetos .section-title { color: var(--white); }
-    #projetos .section-sub { color: rgba(253,252,251,0.55); }
+    /* PROJETOS */
+    #projetos { padding: 96px 80px; background: var(--ink); }
+    #projetos .eyebrow { color: var(--accent); }
+    #projetos .eyebrow::before { background: var(--accent); }
+    #projetos .sec-title { color: var(--white); }
+    #projetos .sec-sub { color: rgba(254,252,250,.42); }
+    .disclaimer { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-left: 3px solid var(--accent); padding: 14px 22px; margin-bottom: 36px; font-size: .81rem; color: rgba(255,255,255,.5); line-height: 1.6; }
+    .disclaimer strong { color: var(--accent); }
+    .filter-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 36px; }
+    .f-btn { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; padding: 7px 16px; border: 1px solid rgba(255,255,255,.15); background: transparent; color: rgba(255,255,255,.4); cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all .2s; }
+    .f-btn.active, .f-btn:hover { background: var(--accent); border-color: var(--accent); color: var(--white); }
 
-    .filter-bar {
-      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 48px;
-    }
-    .filter-btn {
-      font-size: .75rem; letter-spacing: .1em; text-transform: uppercase;
-      padding: 8px 20px; border: 1px solid rgba(255,255,255,.2);
-      background: transparent; color: rgba(255,255,255,.5);
-      cursor: pointer; transition: all .2s; font-family: 'Jost', sans-serif;
-    }
-    .filter-btn.active, .filter-btn:hover {
-      background: var(--accent); border-color: var(--accent); color: var(--white);
-    }
+    .proj-grid { display: grid; grid-template-columns: repeat(3,1fr); grid-auto-rows: 260px; gap: 3px; }
+    .proj-card { position: relative; overflow: hidden; background: #2A2520; cursor: pointer; }
+    .proj-card.tall { grid-row: span 2; }
+    .proj-card.wide { grid-column: span 2; }
+    .proj-card img { width:100%; height:100%; object-fit:cover; object-position:center; display:block; transition: transform .55s ease; }
+    .proj-card:hover img { transform: scale(1.06); }
+    .proj-base { position: absolute; bottom:0; left:0; right:0; padding: 20px 22px; background: linear-gradient(to top, rgba(28,25,22,.78) 0%, transparent 100%); }
+    .proj-cat { font-size: .63rem; letter-spacing: .15em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+    .proj-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 400; color: var(--white); line-height: 1.25; }
+    .proj-sub-text { font-size: .75rem; color: rgba(254,252,250,.45); margin-top: 3px; }
+    .proj-hover { position: absolute; inset:0; background: linear-gradient(to top, rgba(28,25,22,.9) 0%, rgba(28,25,22,.15) 60%, transparent 100%); display:flex; flex-direction:column; justify-content:flex-end; padding: 26px; opacity:0; transition: opacity .3s; }
+    .proj-card:hover .proj-hover { opacity:1; }
+    .proj-desc { font-size: .8rem; color: rgba(255,255,255,.68); line-height: 1.6; margin-bottom: 10px; }
+    .hyp-tag { display:inline-block; font-size:.62rem; letter-spacing:.1em; text-transform:uppercase; background: rgba(196,149,106,.2); border:1px solid rgba(196,149,106,.35); color: var(--accent); padding:3px 10px; }
 
-    .projects-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
-    }
-    .project-card {
-      position: relative; overflow: hidden; aspect-ratio: 4/3;
-      background: #2A2520; cursor: pointer;
-    }
-    .project-card.featured { grid-column: span 2; aspect-ratio: unset; min-height: 380px; }
-    .proj-bg {
-      width: 100%; height: 100%; position: absolute; inset: 0;
-      transition: transform .6s ease;
-    }
-    .project-card:hover .proj-bg { transform: scale(1.05); }
-    .proj-overlay {
-      position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(26,24,21,.85) 0%, transparent 60%);
-      opacity: 0; transition: opacity .35s;
-      display: flex; flex-direction: column; justify-content: flex-end;
-      padding: 32px;
-    }
-    .project-card:hover .proj-overlay { opacity: 1; }
-    .proj-info {
-      position: absolute; bottom: 0; left: 0; right: 0; padding: 28px;
-      background: linear-gradient(to top, rgba(26,24,21,.8) 0%, transparent 100%);
-    }
-    .proj-tag {
-      font-size: .68rem; letter-spacing: .15em; text-transform: uppercase;
-      color: var(--accent); margin-bottom: 6px;
-    }
-    .proj-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.4rem; font-weight: 400; color: var(--white); line-height: 1.2;
-    }
-    .proj-year { font-size: .8rem; color: rgba(255,255,255,.45); margin-top: 6px; }
+    /* SOBRE */
+    #sobre { padding: 96px 80px; background: var(--bg); display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+    .sobre-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+    .sobre-imgs img { width:100%; object-fit:cover; display:block; }
+    .sobre-imgs img:first-child { aspect-ratio: 2/3; grid-row: span 2; }
+    .sobre-imgs img:not(:first-child) { aspect-ratio: 1/1; }
+    .sobre-text { font-size: .93rem; font-weight:300; line-height:1.8; color: var(--ink2); margin-top: 14px; }
+    .tags-row { display:flex; gap:8px; flex-wrap:wrap; margin: 24px 0; }
+    .tag { font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; padding:5px 13px; border:1px solid var(--line); color: var(--ink2); }
+    .sobre-list { list-style:none; margin-top:16px; }
+    .sobre-list li { display:flex; gap:12px; padding:14px 0; border-bottom:1px solid var(--line); font-size:.87rem; line-height:1.6; color: var(--ink2); }
+    .sobre-list li::before { content:'→'; color: var(--accent); flex-shrink:0; }
 
-    /* palettes for project cards */
-    .pc-1 { background: linear-gradient(135deg,#8B7355,#6B5840); }
-    .pc-2 { background: linear-gradient(135deg,#4A5568,#2D3748); }
-    .pc-3 { background: linear-gradient(135deg,#6B7280,#374151); }
-    .pc-4 { background: linear-gradient(135deg,#78716C,#44403C); }
-    .pc-5 { background: linear-gradient(135deg,#92400E,#78350F); }
-    .pc-6 { background: linear-gradient(135deg,#374151,#1F2937); }
+    /* CONTATO */
+    #contato { padding: 96px 80px; background: var(--bg2); display:flex; flex-direction:column; align-items:center; text-align:center; }
+    .cont-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem,4vw,4.2rem); font-weight:400; line-height:1.1; color: var(--ink); margin-bottom:18px; }
+    .cont-title em { font-style:italic; color: var(--accent); }
+    .cont-sub { font-size:.93rem; font-weight:300; color: var(--ink2); max-width:460px; line-height:1.75; margin-bottom:14px; }
+    .cont-note { background: rgba(74,103,65,.08); border:1px solid rgba(74,103,65,.2); padding:12px 22px; font-size:.78rem; color: var(--green); margin-bottom:36px; max-width:480px; line-height:1.6; }
+    .cont-btns { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; }
+    .cont-info { margin-top:64px; display:flex; gap:48px; border-top:1px solid var(--line); padding-top:40px; flex-wrap:wrap; justify-content:center; }
+    .c-item { text-align:center; }
+    .c-label { font-size:.66rem; letter-spacing:.14em; text-transform:uppercase; color: var(--ink2); }
+    .c-val { font-family: 'Playfair Display', serif; font-size:1.05rem; color: var(--ink); margin-top:5px; }
 
-    /* ── SOBRE ── */
-    #sobre {
-      background: var(--bg);
-      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
-    }
-    .sobre-img {
-      aspect-ratio: 3/4; background: linear-gradient(160deg,#C8B8A2,#9A8070);
-      position: relative;
-    }
-    .sobre-img::after {
-      content: ''; position: absolute; top: 24px; left: 24px;
-      right: -24px; bottom: -24px;
-      border: 1px solid var(--accent); z-index: -1;
-    }
-    .sobre-right {}
-    .sobre-list { list-style: none; margin-top: 32px; }
-    .sobre-list li {
-      display: flex; align-items: flex-start; gap: 16px;
-      padding: 20px 0; border-bottom: 1px solid var(--line);
-      font-size: .9rem; line-height: 1.6; color: var(--ink2);
-    }
-    .sobre-list li::before {
-      content: '—'; color: var(--accent); flex-shrink: 0; margin-top: 2px;
-    }
+    /* FOOTER */
+    footer { background: var(--ink); padding: 26px 80px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+    .f-logo { font-family: 'Playfair Display', serif; font-size:1rem; color: var(--white); }
+    .f-logo span { color: var(--accent); font-style:italic; }
+    footer p { font-size:.7rem; color: rgba(255,255,255,.25); }
 
-    /* ── CONTATO ── */
-    #contato {
-      background: var(--bg2); text-align: center;
-      display: flex; flex-direction: column; align-items: center;
-    }
-    .contato-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.5rem, 5vw, 5rem); font-weight: 300; line-height: 1.1;
-      color: var(--ink); margin-bottom: 24px; max-width: 700px;
-    }
-    .contato-title em { font-style: italic; color: var(--accent); }
-    .contato-sub {
-      font-size: .95rem; font-weight: 300; color: var(--ink2);
-      margin-bottom: 48px; max-width: 480px; line-height: 1.7;
-    }
-    .contato-btns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
-    .contato-info {
-      margin-top: 80px; display: flex; gap: 64px;
-      border-top: 1px solid var(--line); padding-top: 48px; flex-wrap: wrap; justify-content: center;
-    }
-    .c-item { text-align: center; }
-    .c-label { font-size: .7rem; letter-spacing: .15em; text-transform: uppercase; color: var(--ink2); }
-    .c-val { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--ink); margin-top: 6px; }
+    /* ANIMATIONS */
+    @keyframes fadeUp { from { opacity:0; transform:translateY(26px); } to { opacity:1; transform:translateY(0); } }
+    .fu { animation: fadeUp .7s ease forwards; opacity:0; }
+    .d1{animation-delay:.1s} .d2{animation-delay:.25s} .d3{animation-delay:.4s} .d4{animation-delay:.55s}
 
-    /* ── FOOTER ── */
-    footer {
-      background: var(--ink); padding: 32px 80px;
-      display: flex; align-items: center; justify-content: space-between;
+    /* RESPONSIVE */
+    @media(max-width:1024px){
+      nav{padding:16px 24px;} .nav-links{display:none;}
+      #inicio{grid-template-columns:1fr;}
+      .hero-left{padding:56px 24px 36px;}
+      .hero-right{height:320px; grid-template-rows:100%;}
+      .hero-right img{height:100%;}
+      .hero-grid2{display:none;}
+      #areas,#projetos,#contato{padding:64px 24px;}
+      #sobre{grid-template-columns:1fr; padding:64px 24px; gap:36px;}
+      .areas-grid{grid-template-columns:1fr 1fr;}
+      .proj-grid{grid-template-columns:1fr 1fr; grid-auto-rows:210px;}
+      .proj-card.wide{grid-column:span 2;}
+      .quote-strip{padding:28px 24px;}
+      footer{padding:20px 24px;}
     }
-    .footer-logo {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.1rem; font-weight: 600; color: var(--white); letter-spacing: .06em;
-    }
-    .footer-logo span { color: var(--accent); font-style: italic; }
-    footer p { font-size: .75rem; color: rgba(255,255,255,.3); letter-spacing: .06em; }
-
-    /* ── ANIMATIONS ── */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(30px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    .fade-up { animation: fadeUp .7s ease forwards; opacity: 0; }
-    .delay-1 { animation-delay: .15s; }
-    .delay-2 { animation-delay: .3s; }
-    .delay-3 { animation-delay: .45s; }
-    .delay-4 { animation-delay: .6s; }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 900px) {
-      nav { padding: 16px 24px; }
-      .nav-links { display: none; }
-      #inicio { grid-template-columns: 1fr; min-height: auto; }
-      .hero-left { padding: 60px 24px 40px; }
-      .hero-right { height: 300px; }
-      .hero-badge { left: 16px; }
-      section { padding: 72px 24px; }
-      .areas-grid { grid-template-columns: 1fr 1fr; }
-      .projects-grid { grid-template-columns: 1fr 1fr; }
-      .project-card.featured { grid-column: span 2; }
-      #sobre { grid-template-columns: 1fr; padding: 60px 24px; }
-      .sobre-img { aspect-ratio: 16/9; }
-      footer { flex-direction: column; gap: 12px; text-align: center; padding: 24px; }
-    }
-    @media (max-width: 600px) {
-      .areas-grid { grid-template-columns: 1fr; }
-      .projects-grid { grid-template-columns: 1fr; }
-      .project-card.featured { grid-column: span 1; }
-      .hero-stats { gap: 24px; }
-      .contato-info { gap: 32px; }
+    @media(max-width:600px){
+      .areas-grid{grid-template-columns:1fr;}
+      .proj-grid{grid-template-columns:1fr; grid-auto-rows:220px;}
+      .proj-card.tall,.proj-card.wide{grid-column:span 1; grid-row:span 1;}
+      .hero-stats{gap:18px;}
     }
   </style>
 </head>
 <body>
 
-  <!-- NAV -->
-  <nav>
-    <a href="#inicio" class="nav-logo">Laura <span>Voss</span></a>
-    <ul class="nav-links">
-      <li><a href="#areas">Áreas</a></li>
-      <li><a href="#projetos">Projetos</a></li>
-      <li><a href="#sobre">Sobre</a></li>
+<div class="notice-bar">
+  ✦ Este portfólio contém <strong>projetos hipotéticos e conceituais</strong> desenvolvidos durante a graduação — não representam obras construídas
+</div>
+
+<nav>
+  <a href="#inicio" class="nav-logo">Mariana <span>Reis</span></a>
+  <ul class="nav-links">
+    <li><a href="#areas">Áreas</a></li>
+    <li><a href="#projetos">Projetos</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <span class="nav-badge">Estudante · 9º Período</span>
+</nav>
+
+<section id="inicio">
+  <div class="hero-left">
+    <div class="hero-pill fu">◆ &nbsp;Arquitetura e Urbanismo — Futura Arquiteta</div>
+    <h1 class="hero-title fu d1">Projetando o<br>mundo que quero<br><em>construir</em></h1>
+    <p class="hero-desc fu d2">Estudante de Arquitetura e Urbanismo no último ano, explorando design, interiores, paisagismo e muito mais através de projetos conceituais.</p>
+    <div class="hero-note fu d2">🎓 Cursando o <strong>9º período</strong>. Os projetos aqui são <strong>exercícios acadêmicos e conceituais</strong> desenvolvidos ao longo da graduação.</div>
+    <div class="hero-btns fu d3">
+      <a href="#projetos" class="btn-primary">Ver projetos →</a>
+      <a href="#sobre" class="btn-ghost">Sobre mim</a>
+    </div>
+    <div class="hero-stats fu d4">
+      <div><div class="stat-val">20+</div><div class="stat-label">Projetos conceituais</div></div>
+      <div><div class="stat-val">4</div><div class="stat-label">Áreas de interesse</div></div>
+      <div><div class="stat-val">2025</div><div class="stat-label">Formatura prevista</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="3.png" alt="Projeto residencial moderno" />
+    <div class="hero-grid2">
+      <img src="13.png" alt="Área gourmet" />
+      <img src="2.png" alt="Interior clínica" />
+    </div>
+  </div>
+</section>
+
+<div class="quote-strip">
+  <blockquote>"Cada projeto é uma oportunidade de aprender — transformar <strong>espaços em experiências</strong> que tocam quem os vive."</blockquote>
+  <div class="strip-links">
+    <a href="#projetos" class="strip-link">Portfólio</a>
+    <a href="#contato" class="strip-link">Contato</a>
+  </div>
+</div>
+
+<section id="areas">
+  <div class="eyebrow">Interesses acadêmicos</div>
+  <h2 class="sec-title">Áreas de <em>atuação</em></h2>
+  <p class="sec-sub">Durante a graduação, explorei diferentes vertentes da arquitetura — cada uma com sua linguagem e desafios únicos.</p>
+  <div class="areas-grid">
+    <div class="area-card">
+      <div class="area-icon">🪑</div>
+      <h3 class="area-name">Arquitetura de Interiores</h3>
+      <p class="area-desc">Design, otimização e decoração de espaços internos que expressam identidade e promovem bem-estar no cotidiano.</p>
+    </div>
+    <div class="area-card">
+      <div class="area-icon">🌿</div>
+      <h3 class="area-name">Paisagismo</h3>
+      <p class="area-desc">Planejamento e integração de áreas externas, jardins e espaços verdes com o ambiente construído ao redor.</p>
+    </div>
+    <div class="area-card">
+      <div class="area-icon">🏙</div>
+      <h3 class="area-name">Urbanismo</h3>
+      <p class="area-desc">Estudo, planejamento e desenho de cidades, mobilidade urbana e espaços públicos humanizados para todos.</p>
+    </div>
+    <div class="area-card">
+      <div class="area-icon">🏛</div>
+      <h3 class="area-name">Patrimônio Histórico</h3>
+      <p class="area-desc">Restauro e conservação de edificações, preservando a memória arquitetônica e identidade cultural dos lugares.</p>
+    </div>
+  </div>
+</section>
+
+<section id="projetos">
+  <div class="eyebrow">Portfólio acadêmico</div>
+  <h2 class="sec-title">Projetos em <em>destaque</em></h2>
+  <p class="sec-sub">Exercícios conceituais e trabalhos de ateliê desenvolvidos ao longo da graduação.</p>
+  <div class="disclaimer">
+    <strong>⚠ Aviso:</strong> Todos os projetos abaixo são <strong>hipotéticos e conceituais</strong>, criados como exercícios acadêmicos. Não representam obras reais construídas ou contratadas.
+  </div>
+  <div class="filter-bar">
+    <button class="f-btn active" onclick="fp(this,'all')">Todos</button>
+    <button class="f-btn" onclick="fp(this,'interiores')">Interiores</button>
+    <button class="f-btn" onclick="fp(this,'paisagismo')">Paisagismo</button>
+    <button class="f-btn" onclick="fp(this,'residencial')">Residencial</button>
+    <button class="f-btn" onclick="fp(this,'comercial')">Comercial</button>
+  </div>
+  <div class="proj-grid" id="pg">
+
+    <div class="proj-card tall" data-cat="residencial">
+      <img src="14.png" alt="Casa Fazenda Serra" loading="lazy"/>
+      <div class="proj-base"><div class="proj-cat">Arquitetura Rural</div><div class="proj-name">Casa Fazenda Serra</div><div class="proj-sub-text">Conceitual · TCC</div></div>
+      <div class="proj-hover"><div class="proj-desc">Casa térrea com varanda, piscina e integração com a natureza. Pedra, madeira e telha colonial.</div><span class="hyp-tag">Projeto Hipotético</span></div>
+    </div>
+
+    <div class="proj-card" data-cat="interiores">
+      <img src="2.png" alt="Clínica Estética Luxo" loading="lazy"/>
+      <div class="proj-base"><div class="proj-cat">Interiores</div><div class="proj-name">Clínica Estética Luxo</div><div class="proj-sub-text">Conceitual · Ateliê IV</div></div>
+      <div class="proj-hover"><div class="proj-desc">Ambiente sofisticado em branco e dourado com iluminação cênica e materiais premium.</div><span class="hyp-tag">Projeto Hipotético</span></div>
+    </div>
+
+    <div class="proj-card" data-cat="residencial">
+      <img src="12.png" alt="Fachada com cobogó" loading="lazy"/>
+      <div class="proj-base"><div class="proj-cat">Arquitetura Residencial</div><div class="proj-name">Residência Madeira & Cobogó</div><div class="proj-sub-text">Conceitual · Ateliê III</div></div>
+      <div class="proj-hover"><div class="proj-desc">Fachada com portão ripado, cobogó artesanal e paisagismo na entrada. Identidade marcante.</div><span class="hyp-tag">Projeto Hipotético</span></div>
+    </div>
+
+    <div class="proj-card" data-cat="interiores">
+      <img src="9.png" alt="Studio de Estética" loading="lazy"/>
+      <div class="proj-base"><div class="proj-cat">Interiores</div><div class="proj-name">Studio de Estética</div><div class="proj-sub-text">Conceitual · Ateliê V</div></div>
+      <div class="proj-hover"><div class="proj-desc">Espaço completo com consultório, recepção e área de tratamento em champanhe e dourado.</div><span class="hyp-tag">Projeto Hipotético</span></div>
+    </div>
+
+    <div class="proj-card wide" data-cat="paisagismo">
+      <img src="11.png" alt="Gourmet com piscina" loading="lazy"/>
+      <div class="proj-base"><div class="proj-cat">Paisagismo / Interiores</div><div class="proj-name">Área Gourmet com Piscina</div><div class="proj-sub-text">Conceitual · Ateliê VI</div></div>
+      <div class="proj-hover"><div class="proj-desc">Integração entre cozinha gourmet, espelho d'água com cascata, deck em madeira e jardim tropical.</div><span class="hyp-tag">Projeto Hipotético</span></div>
+    </div>
+
+    <div class="proj-card" data-cat="residencial">
+      <img src="1.png" alt="Chácara nas Montanhas" loading="lazy"/>
+      <div class="proj-base"><div class="proj-cat">Arquitetura Rural</div><div class="proj-name">Chácara nas Montanhas</div><div class="proj-sub-text">Conceitual · Ateliê II</div></div>
+      <div class="proj-hover"><div class="proj-desc">Residência rústica com churrasqueira de pedra e vista panorâmica para as montanhas.</div><span class="hyp-tag">Projeto Hipotético</span></div>
+    </div>
+
+    <div class="proj-card tall" data-cat="interiores">
+      <img src="19.png" alt="Quarto Infantil" loading="lazy"/>
+      <div class="proj-base"><div class="proj-cat">Interiores</div><div class="proj-name">Quarto Infantil Encantado</div><div class="proj-sub-text">Conceitual · Ateliê IV</div></div>
+      <div class="proj-hover"><div class="proj-desc">Quarto de bebê com papel de parede aquarelado, dossel e paleta em lavanda e cru.</div><span class="hyp-tag">Projeto Hipotético</span></div>
+    </div>
+
+    <div class="proj-card" data-cat="residencial">
+      <img src="3.png" alt="Residência Ripada Tropical" loading="lazy"/>
+      <div class="proj-base"><div class="proj-cat">Arquitetura Residencial</div><div class="proj-name">Residência Ripada Tropical</div><div class="proj-sub-text">Conceitual · TCC</div></div>
+      <div class="proj-hover"><div class="proj-desc">Fachada com ripado de madeira, pedra calcária, vegetação nativa e volumes em balanço.</div><span class="hyp-tag">Projeto Hipotético</span></div>
+    </div>
+
+    <div class="proj-card" data-cat="interiores">
+      <img src="18.png" alt="Cozinha Azul Bauhaus" loading="lazy"/>
+      <div class="proj-base"><div class="proj-cat">Interiores</div><div class="proj-name">Cozinha Azul Bauhaus</div><div class="proj-sub-text">Conceitual · Ateliê III</div></div>
+      <div class="proj-hover"><div class="proj-desc">Cozinha compacta com armários azul marinho, azulejo artesanal e ilha com bancada integrada.</div><span class="hyp-tag">Projeto Hipotético</span></div>
+    </div>
+
+    <div class="proj-card wide" data-cat="interiores">
+      <img src="20.png" alt="Espaço Gourmet em Pedra" loading="lazy"/>
+      <div class="proj-base"><div class="proj-cat">Interiores · Entretenimento</div><div class="proj-name">Espaço Gourmet em Pedra</div><div class="proj-sub-text">Conceitual · Ateliê V</div></div>
+      <div class="proj-hover"><div class="proj-desc">Área gourmet com parede em pedra branca, armários verdes, ilha em mármore e iluminação aconchegante.</div><span class="hyp-tag">Projeto Hipotético</span></div>
+    </div>
+
+    <div class="proj-card" data-cat="paisagismo">
+      <img src="8.png" alt="Jardim Tropical" loading="lazy"/>
+      <div class="proj-base"><div class="proj-cat">Paisagismo</div><div class="proj-name">Jardim Tropical com Horta</div><div class="proj-sub-text">Conceitual · Ateliê II</div></div>
+      <div class="proj-hover"><div class="proj-desc">Jardim lateral com deck em madeira, canteiros escalonados e fruticultura ornamental.</div><span class="hyp-tag">Projeto Hipotético</span></div>
+    </div>
+
+    <div class="proj-card" data-cat="interiores">
+      <img src="7.png" alt="Banheiro Spa em Pedra" loading="lazy"/>
+      <div class="proj-base"><div class="proj-cat">Interiores</div><div class="proj-name">Banheiro Spa em Pedra</div><div class="proj-sub-text">Conceitual · Ateliê IV</div></div>
+      <div class="proj-hover"><div class="proj-desc">Banheiro com parede em pedra bruta, iluminação indireta dourada e bancada em travertino.</div><span class="hyp-tag">Projeto Hipotético</span></div>
+    </div>
+
+    <div class="proj-card" data-cat="paisagismo">
+      <img src="6.png" alt="Ducha Exterior Tropical" loading="lazy"/>
+      <div class="proj-base"><div class="proj-cat">Paisagismo</div><div class="proj-name">Ducha Exterior Tropical</div><div class="proj-sub-text">Conceitual · Ateliê III</div></div>
+      <div class="proj-hover"><div class="proj-desc">Ducha ao ar livre com nicho em pedra irregular, hibiscos e plantas tropicais.</div><span class="hyp-tag">Projeto Hipotético</span></div>
+    </div>
+
+    <div class="proj-card" data-cat="interiores">
+      <img src="17.png" alt="Banheiro Contemporâneo" loading="lazy"/>
+      <div class="proj-base"><div class="proj-cat">Interiores</div><div class="proj-name">Banheiro Contemporâneo</div><div class="proj-sub-text">Conceitual · Ateliê V</div></div>
+      <div class="proj-hover"><div class="proj-desc">Azulejo em faixas verticais, marcenaria terracota e espelho suspenso em cobre.</div><span class="hyp-tag">Projeto Hipotético</span></div>
+    </div>
+
+    <div class="proj-card wide" data-cat="paisagismo">
+      <img src="16.png" alt="Quintal Biofílico" loading="lazy"/>
+      <div class="proj-base"><div class="proj-cat">Paisagismo</div><div class="proj-name">Quintal Biofílico</div><div class="proj-sub-text">Conceitual · Ateliê VI</div></div>
+      <div class="proj-hover"><div class="proj-desc">Espaço externo coberto com lavandário, forno de barro, jardim de ervas e pomar integrado.</div><span class="hyp-tag">Projeto Hipotético</span></div>
+    </div>
+
+    <div class="proj-card" data-cat="interiores">
+      <img src="10.png" alt="Lavanderia Rústica" loading="lazy"/>
+      <div class="proj-base"><div class="proj-cat">Interiores</div><div class="proj-name">Lavanderia Rústica</div><div class="proj-sub-text">Conceitual · Ateliê III</div></div>
+      <div class="proj-hover"><div class="proj-desc">Pia esculpida em pedra bruta, nicho em arco e marcenaria em madeira natural.</div><span class="hyp-tag">Projeto Hipotético</span></div>
+    </div>
+
+    <div class="proj-card" data-cat="interiores">
+      <img src="13.png" alt="Cozinha Gourmet Verde" loading="lazy"/>
+      <div class="proj-base"><div class="proj-cat">Interiores</div><div class="proj-name">Cozinha Gourmet Verde</div><div class="proj-sub-text">Conceitual · Ateliê VI</div></div>
+      <div class="proj-hover"><div class="proj-desc">Cozinha integrada com ilha em mármore, armários verdes e parede em pedra natural iluminada.</div><span class="hyp-tag">Projeto Hipotético</span></div>
+    </div>
+
+    <div class="proj-card" data-cat="residencial">
+      <img src="15.png" alt="Casa Fazenda Vista" loading="lazy"/>
+      <div class="proj-base"><div class="proj-cat">Arquitetura Rural</div><div class="proj-name">Casa Fazenda — Vista Frontal</div><div class="proj-sub-text">Conceitual · TCC</div></div>
+      <div class="proj-hover"><div class="proj-desc">Vista frontal do projeto de casa fazenda com pilares de madeira, piscina e deck integrado ao gramado.</div><span class="hyp-tag">Projeto Hipotético</span></div>
+    </div>
+
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="sobre-imgs">
+    <img src="5.png" alt="Projeto chácara" />
+    <img src="22.png" alt="Projeto" />
+    <img src="25.png" alt="Projeto" />
+  </div>
+  <div>
+    <div class="eyebrow">Quem sou eu</div>
+    <h2 class="sec-title">Mariana <em>Reis</em>,<br>estudante de arquitetura</h2>
+    <p class="sobre-text">Estou no último ano do curso de Arquitetura e Urbanismo, apaixonada por transformar espaços em experiências. Ao longo da graduação, mergulhei em projetos que exploram desde o detalhe de um banheiro até o desenho de uma casa rural inteira.</p>
+    <p class="sobre-text" style="margin-top:10px;">Este portfólio reúne meus trabalhos acadêmicos e conceituais — cada projeto é um exercício de olhar, pensar e construir o espaço que quero criar no futuro.</p>
+    <div class="tags-row">
+      <span class="tag">Interiores</span>
+      <span class="tag">Paisagismo</span>
+      <span class="tag">Biofilia</span>
+      <span class="tag">Residencial</span>
+      <span class="tag">Sustentabilidade</span>
+      <span class="tag">Render 3D</span>
+    </div>
+    <ul class="sobre-list">
+      <li>Cursando o 9º período de Arquitetura e Urbanismo</li>
+      <li>Experiência em SketchUp, Revit, AutoCAD e Lumion</li>
+      <li>Interesse em projetos residenciais e interiores biofílicos</li>
+      <li>Formatura prevista: 2º semestre de 2025</li>
     </ul>
-    <a href="#contato" class="nav-cta">Contato</a>
-  </nav>
+    <a href="#contato" class="btn-primary" style="display:inline-block;margin-top:32px;">Entrar em contato →</a>
+  </div>
+</section>
 
-  <!-- HERO -->
-  <section id="inicio">
-    <div class="hero-left">
-      <p class="hero-tag fade-up">Arquitetura & Design — Brasília, DF</p>
-      <h1 class="hero-title fade-up delay-1">
-        Espaços que<br><em>contam</em> a sua<br>história
-      </h1>
-      <p class="hero-desc fade-up delay-2">
-        Projetos autorais que unem funcionalidade, identidade e beleza — do interior de uma casa ao desenho de uma cidade.
-      </p>
-      <div class="hero-btns fade-up delay-3">
-        <a href="#projetos" class="btn-primary">Ver projetos →</a>
-        <a href="#contato" class="btn-ghost">Falar comigo</a>
-      </div>
-      <div class="hero-stats fade-up delay-4">
-        <div>
-          <div class="stat-val">120+</div>
-          <div class="stat-label">Projetos entregues</div>
-        </div>
-        <div>
-          <div class="stat-val">14</div>
-          <div class="stat-label">Anos de experiência</div>
-        </div>
-        <div>
-          <div class="stat-val">4</div>
-          <div class="stat-label">Prêmios nacionais</div>
-        </div>
-      </div>
-    </div>
-    <div class="hero-right">
-      <div class="hero-img-wrap">
-        <!-- imagem real pode substituir esse bloco -->
-        <div class="hero-img-placeholder">
-          <div style="font-size:4rem; opacity:.3">🏛</div>
-          <p style="margin-top:12px; opacity:.4; font-size:.85rem; letter-spacing:.08em;">Foto da arquiteta / projeto</p>
-        </div>
-      </div>
-      <div class="hero-badge">
-        <p>Última entrega</p>
-        <strong>Residência N</strong>
-        <p style="font-size:.72rem;color:#777;margin-top:2px">Interiores · 2025</p>
-      </div>
-    </div>
-  </section>
+<section id="contato">
+  <div class="eyebrow" style="justify-content:center;">Vamos conversar</div>
+  <h2 class="cont-title">Tem uma <em>ideia</em><br>pra compartilhar?</h2>
+  <p class="cont-sub">Adoro conversar sobre arquitetura, design e projetos. Me manda uma mensagem!</p>
+  <div class="cont-note">🎓 Estou em fase de conclusão de curso e aberta a estágios, colaborações acadêmicas e parcerias em projetos conceituais.</div>
+  <div class="cont-btns">
+    <a href="mailto:mariana.reis@email.com" class="btn-primary">Enviar e-mail →</a>
+    <a href="https://wa.me/5500000000000" class="btn-ghost">WhatsApp</a>
+  </div>
+  <div class="cont-info">
+    <div class="c-item"><div class="c-label">Email</div><div class="c-val">mariana.reis@email.com</div></div>
+    <div class="c-item"><div class="c-label">WhatsApp</div><div class="c-val">(00) 9 0000-0000</div></div>
+    <div class="c-item"><div class="c-label">Instagram</div><div class="c-val">@mariana.arq</div></div>
+    <div class="c-item"><div class="c-label">Situação</div><div class="c-val">Aberta a estágios ✦</div></div>
+  </div>
+</section>
 
-  <!-- ÁREAS DE ATUAÇÃO -->
-  <section id="areas">
-    <div class="section-tag">O que eu faço</div>
-    <h2 class="section-title">Áreas de <em>atuação</em></h2>
-    <p class="section-sub">Da escala do detalhe à escala urbana — cada projeto é pensado com rigor técnico e sensibilidade humana.</p>
-    <div class="areas-grid">
-      <div class="area-card">
-        <div class="area-icon">🪑</div>
-        <h3 class="area-name">Arquitetura de Interiores</h3>
-        <p class="area-desc">Design, otimização e decoração de espaços internos que expressam identidade e promovem bem-estar.</p>
-      </div>
-      <div class="area-card">
-        <div class="area-icon">🌿</div>
-        <h3 class="area-name">Paisagismo</h3>
-        <p class="area-desc">Planejamento e integração de áreas externas, jardins e espaços verdes com o ambiente construído.</p>
-      </div>
-      <div class="area-card">
-        <div class="area-icon">🏙</div>
-        <h3 class="area-name">Urbanismo</h3>
-        <p class="area-desc">Estudo, planejamento e desenho de cidades, mobilidade urbana e espaços públicos humanizados.</p>
-      </div>
-      <div class="area-card">
-        <div class="area-icon">🏛</div>
-        <h3 class="area-name">Patrimônio Histórico</h3>
-        <p class="area-desc">Restauro e conservação de edificações, preservando a memória e a identidade arquitetônica.</p>
-      </div>
-    </div>
-  </section>
+<footer>
+  <div class="f-logo">Mariana <span>Reis</span> — Portfólio Acadêmico</div>
+  <p>© 2025 · Estudante de Arquitetura e Urbanismo · Todos os projetos são hipotéticos e conceituais</p>
+</footer>
 
-  <!-- PROJETOS -->
-  <section id="projetos">
-    <div class="section-tag">Portfólio</div>
-    <h2 class="section-title" style="color:var(--white)">Projetos em <em>destaque</em></h2>
-    <p class="section-sub">Uma seleção de trabalhos que traduzem minha abordagem — técnica aliada à poesia do espaço.</p>
-
-    <div class="filter-bar">
-      <button class="filter-btn active" onclick="filterProj(this,'all')">Todos</button>
-      <button class="filter-btn" onclick="filterProj(this,'interiores')">Interiores</button>
-      <button class="filter-btn" onclick="filterProj(this,'paisagismo')">Paisagismo</button>
-      <button class="filter-btn" onclick="filterProj(this,'urbanismo')">Urbanismo</button>
-      <button class="filter-btn" onclick="filterProj(this,'patrimônio')">Patrimônio</button>
-    </div>
-
-    <div class="projects-grid" id="projGrid">
-
-      <div class="project-card featured" data-cat="interiores">
-        <div class="proj-bg pc-1"></div>
-        <div class="proj-info">
-          <div class="proj-tag">Arquitetura de Interiores</div>
-          <div class="proj-name">Residência N — Lago Sul</div>
-          <div class="proj-year">Brasília · 2025</div>
-        </div>
-        <div class="proj-overlay">
-          <p style="color:rgba(255,255,255,.7);font-size:.85rem;font-weight:300;line-height:1.6">
-            Residência unifamiliar com integração total entre ambientes internos e jardim contemplativo.
-          </p>
-        </div>
-      </div>
-
-      <div class="project-card" data-cat="paisagismo">
-        <div class="proj-bg pc-2"></div>
-        <div class="proj-info">
-          <div class="proj-tag">Paisagismo</div>
-          <div class="proj-name">Jardim Suspenso — Noroeste</div>
-          <div class="proj-year">Brasília · 2024</div>
-        </div>
-        <div class="proj-overlay">
-          <p style="color:rgba(255,255,255,.7);font-size:.85rem;font-weight:300;line-height:1.6">
-            Terraço ajardinado em cobertura com espécies nativas do Cerrado.
-          </p>
-        </div>
-      </div>
-
-      <div class="project-card" data-cat="urbanismo">
-        <div class="proj-bg pc-3"></div>
-        <div class="proj-info">
-          <div class="proj-tag">Urbanismo</div>
-          <div class="proj-name">Praça Cívica — Revitalização</div>
-          <div class="proj-year">Goiânia · 2024</div>
-        </div>
-        <div class="proj-overlay">
-          <p style="color:rgba(255,255,255,.7);font-size:.85rem;font-weight:300;line-height:1.6">
-            Requalificação de espaço público com foco em mobilidade e convivência.
-          </p>
-        </div>
-      </div>
-
-      <div class="project-card" data-cat="patrimônio">
-        <div class="proj-bg pc-4"></div>
-        <div class="proj-info">
-          <div class="proj-tag">Patrimônio Histórico</div>
-          <div class="proj-name">Casarão Bueno — Restauro</div>
-          <div class="proj-year">Pirenópolis · 2023</div>
-        </div>
-        <div class="proj-overlay">
-          <p style="color:rgba(255,255,255,.7);font-size:.85rem;font-weight:300;line-height:1.6">
-            Restauro de edificação colonial do séc. XIX com adaptação para uso cultural.
-          </p>
-        </div>
-      </div>
-
-      <div class="project-card" data-cat="interiores">
-        <div class="proj-bg pc-5"></div>
-        <div class="proj-info">
-          <div class="proj-tag">Arquitetura de Interiores</div>
-          <div class="proj-name">Escritório Coletivo — Asa Norte</div>
-          <div class="proj-year">Brasília · 2023</div>
-        </div>
-        <div class="proj-overlay">
-          <p style="color:rgba(255,255,255,.7);font-size:.85rem;font-weight:300;line-height:1.6">
-            Espaço colaborativo com zoneamentos flexíveis e identidade visual forte.
-          </p>
-        </div>
-      </div>
-
-      <div class="project-card featured" data-cat="paisagismo">
-        <div class="proj-bg pc-6"></div>
-        <div class="proj-info">
-          <div class="proj-tag">Paisagismo</div>
-          <div class="proj-name">Parque Linear — Ceilândia</div>
-          <div class="proj-year">Brasília · 2022</div>
-        </div>
-        <div class="proj-overlay">
-          <p style="color:rgba(255,255,255,.7);font-size:.85rem;font-weight:300;line-height:1.6">
-            Corredor verde urbano de 1,2km integrando ciclovias, áreas de estar e vegetação nativa.
-          </p>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- SOBRE -->
-  <section id="sobre">
-    <div class="sobre-img"></div>
-    <div class="sobre-right">
-      <div class="section-tag">Quem sou eu</div>
-      <h2 class="section-title">Laura <em>Voss</em>,<br>arquiteta e urbanista</h2>
-      <p style="font-size:.95rem;font-weight:300;line-height:1.75;color:var(--ink2);margin-top:16px;">
-        Formada pela UnB, com especialização em Patrimônio Histórico pelo IPHAN e mestrado em Urbanismo pela UFRJ. Minha prática atravessa escalas — do detalhe de uma maçaneta ao traçado de uma cidade.
-      </p>
-      <ul class="sobre-list">
-        <li>Registro no CAU/DF — A123456-9</li>
-        <li>Professora convidada no curso de Arquitetura e Urbanismo da UniCEUB</li>
-        <li>Membro da comissão de Patrimônio Histórico do IAB-DF</li>
-        <li>Prêmio IAB Nacional — Categoria Interiores 2022 e 2024</li>
-      </ul>
-      <a href="#contato" class="btn-primary" style="display:inline-block;margin-top:40px;">Iniciar um projeto →</a>
-    </div>
-  </section>
-
-  <!-- CONTATO -->
-  <section id="contato">
-    <div class="section-tag" style="justify-content:center;">Vamos conversar</div>
-    <h2 class="contato-title">Tem um projeto em <em>mente</em>?</h2>
-    <p class="contato-sub">Conte-me sobre sua ideia — seja uma reforma, um novo espaço ou uma consultoria. Responderei em até 24h.</p>
-    <div class="contato-btns">
-      <a href="mailto:contato@lauravoss.arq.br" class="btn-primary">Enviar e-mail →</a>
-      <a href="https://wa.me/5561999999999" class="btn-ghost">WhatsApp</a>
-    </div>
-    <div class="contato-info">
-      <div class="c-item">
-        <div class="c-label">Email</div>
-        <div class="c-val">contato@lauravoss.arq.br</div>
-      </div>
-      <div class="c-item">
-        <div class="c-label">Telefone / WhatsApp</div>
-        <div class="c-val">(61) 9 9999-9999</div>
-      </div>
-      <div class="c-item">
-        <div class="c-label">Localização</div>
-        <div class="c-val">Brasília, DF — Brasil</div>
-      </div>
-      <div class="c-item">
-        <div class="c-label">Atendimento</div>
-        <div class="c-val">Seg–Sex · 9h às 18h</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-logo">Laura <span>Voss</span> — Arquitetura & Design</div>
-    <p>© 2025 · CAU/DF A123456-9 · Brasília, Brasil</p>
-  </footer>
-
-  <script>
-    // Filter projects
-    function filterProj(btn, cat) {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('.project-card').forEach(card => {
-        const show = cat === 'all' || card.dataset.cat === cat;
-        card.style.display = show ? '' : 'none';
-      });
-    }
-
-    // Intersection observer for fade-up on scroll
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.style.animation = 'fadeUp .7s ease forwards';
-          e.target.style.opacity = '0';
-          observer.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.15 });
-
-    document.querySelectorAll('.area-card, .project-card, .sobre-img, .sobre-right').forEach(el => {
-      observer.observe(el);
+<script>
+  function fp(btn, cat) {
+    document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.proj-card').forEach(c => {
+      c.style.display = (cat === 'all' || c.dataset.cat === cat) ? '' : 'none';
     });
-
-    // Shrink nav on scroll
-    window.addEventListener('scroll', () => {
-      document.querySelector('nav').style.padding = window.scrollY > 60 ? '12px 48px' : '20px 48px';
+  }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '0';
+        e.target.style.animation = 'fadeUp .6s ease forwards';
+        io.unobserve(e.target);
+      }
     });
-  </script>
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.area-card, .proj-card').forEach(el => io.observe(el));
+</script>
 </body>
 </html>
