@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laura Voss | Arquitetura & Design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F5F2EE;
+      --bg2: #EDEAE4;
+      --ink: #1A1815;
+      --ink2: #4A4540;
+      --accent: #B8906A;
+      --accent2: #7A5C3E;
+      --white: #FDFCFB;
+      --line: rgba(26,24,21,0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 48px;
+      background: rgba(245,242,238,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      transition: padding .3s;
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; font-weight: 600; letter-spacing: .08em;
+      color: var(--ink); text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent); font-style: italic; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      font-size: .8rem; font-weight: 400; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--ink2);
+      text-decoration: none; transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta {
+      font-size: .78rem; font-weight: 500; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--white);
+      background: var(--ink); padding: 10px 24px;
+      text-decoration: none; transition: background .2s;
+    }
+    .nav-cta:hover { background: var(--accent); }
+
+    /* ── HERO ── */
+    #inicio {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      padding-top: 80px;
+    }
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 80px 48px 80px 80px;
+    }
+    .hero-tag {
+      font-size: .72rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 24px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .hero-tag::before {
+      content: ''; width: 32px; height: 1px; background: var(--accent);
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 5vw, 5.5rem); font-weight: 300; line-height: 1.05;
+      color: var(--ink); margin-bottom: 28px;
+    }
+    .hero-title em { font-style: italic; color: var(--accent); }
+    .hero-desc {
+      font-size: 1rem; font-weight: 300; line-height: 1.75;
+      color: var(--ink2); max-width: 440px; margin-bottom: 48px;
+    }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      font-size: .8rem; font-weight: 500; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--white);
+      background: var(--ink); padding: 14px 32px;
+      text-decoration: none; transition: background .25s;
+    }
+    .btn-primary:hover { background: var(--accent); }
+    .btn-ghost {
+      font-size: .8rem; font-weight: 400; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--ink);
+      border: 1px solid var(--ink); padding: 14px 32px;
+      text-decoration: none; transition: all .25s;
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .hero-stats {
+      margin-top: 60px; display: flex; gap: 48px;
+      border-top: 1px solid var(--line); padding-top: 32px;
+    }
+    .stat-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem; font-weight: 600; color: var(--ink);
+    }
+    .stat-label {
+      font-size: .72rem; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--ink2); margin-top: 4px;
+    }
+    .hero-right {
+      position: relative; overflow: hidden; background: var(--bg2);
+    }
+    .hero-img-wrap {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, #D4C4B0 0%, #B8A090 40%, #8A7060 100%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-img-placeholder {
+      text-align: center; color: rgba(255,255,255,0.5);
+      font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-style: italic;
+    }
+    .hero-badge {
+      position: absolute; bottom: 40px; left: -20px;
+      background: var(--white); padding: 20px 28px;
+      box-shadow: 0 12px 40px rgba(0,0,0,.12);
+    }
+    .hero-badge p { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink2); }
+    .hero-badge strong { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 600; color: var(--accent); }
+
+    /* ── SECTIONS SHARED ── */
+    section { padding: 100px 80px; }
+    .section-tag {
+      font-size: .72rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 16px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .section-tag::before { content: ''; width: 28px; height: 1px; background: var(--accent); }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3.5rem); font-weight: 300; line-height: 1.1;
+      color: var(--ink); margin-bottom: 16px;
+    }
+    .section-title em { font-style: italic; color: var(--accent); }
+    .section-sub {
+      font-size: .95rem; font-weight: 300; line-height: 1.7;
+      color: var(--ink2); max-width: 560px; margin-bottom: 60px;
+    }
+
+    /* ── AREAS ── */
+    #areas { background: var(--bg); }
+    .areas-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px;
+    }
+    .area-card {
+      background: var(--bg2); padding: 48px 36px; position: relative;
+      overflow: hidden; cursor: default;
+      transition: transform .3s;
+    }
+    .area-card::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 100%; height: 3px; background: var(--accent);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .35s ease;
+    }
+    .area-card:hover::after { transform: scaleX(1); }
+    .area-card:hover { transform: translateY(-4px); }
+    .area-icon {
+      font-size: 2rem; margin-bottom: 24px;
+    }
+    .area-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 400; color: var(--ink); margin-bottom: 12px;
+    }
+    .area-desc { font-size: .88rem; line-height: 1.7; color: var(--ink2); font-weight: 300; }
+
+    /* ── PROJETOS ── */
+    #projetos { background: var(--ink); }
+    #projetos .section-tag { color: var(--accent); }
+    #projetos .section-tag::before { background: var(--accent); }
+    #projetos .section-title { color: var(--white); }
+    #projetos .section-sub { color: rgba(253,252,251,0.55); }
+
+    .filter-bar {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 48px;
+    }
+    .filter-btn {
+      font-size: .75rem; letter-spacing: .1em; text-transform: uppercase;
+      padding: 8px 20px; border: 1px solid rgba(255,255,255,.2);
+      background: transparent; color: rgba(255,255,255,.5);
+      cursor: pointer; transition: all .2s; font-family: 'Jost', sans-serif;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--accent); border-color: var(--accent); color: var(--white);
+    }
+
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    }
+    .project-card {
+      position: relative; overflow: hidden; aspect-ratio: 4/3;
+      background: #2A2520; cursor: pointer;
+    }
+    .project-card.featured { grid-column: span 2; aspect-ratio: unset; min-height: 380px; }
+    .proj-bg {
+      width: 100%; height: 100%; position: absolute; inset: 0;
+      transition: transform .6s ease;
+    }
+    .project-card:hover .proj-bg { transform: scale(1.05); }
+    .proj-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(26,24,21,.85) 0%, transparent 60%);
+      opacity: 0; transition: opacity .35s;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 32px;
+    }
+    .project-card:hover .proj-overlay { opacity: 1; }
+    .proj-info {
+      position: absolute; bottom: 0; left: 0; right: 0; padding: 28px;
+      background: linear-gradient(to top, rgba(26,24,21,.8) 0%, transparent 100%);
+    }
+    .proj-tag {
+      font-size: .68rem; letter-spacing: .15em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 6px;
+    }
+    .proj-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 400; color: var(--white); line-height: 1.2;
+    }
+    .proj-year { font-size: .8rem; color: rgba(255,255,255,.45); margin-top: 6px; }
+
+    /* palettes for project cards */
+    .pc-1 { background: linear-gradient(135deg,#8B7355,#6B5840); }
+    .pc-2 { background: linear-gradient(135deg,#4A5568,#2D3748); }
+    .pc-3 { background: linear-gradient(135deg,#6B7280,#374151); }
+    .pc-4 { background: linear-gradient(135deg,#78716C,#44403C); }
+    .pc-5 { background: linear-gradient(135deg,#92400E,#78350F); }
+    .pc-6 { background: linear-gradient(135deg,#374151,#1F2937); }
+
+    /* ── SOBRE ── */
+    #sobre {
+      background: var(--bg);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    }
+    .sobre-img {
+      aspect-ratio: 3/4; background: linear-gradient(160deg,#C8B8A2,#9A8070);
+      position: relative;
+    }
+    .sobre-img::after {
+      content: ''; position: absolute; top: 24px; left: 24px;
+      right: -24px; bottom: -24px;
+      border: 1px solid var(--accent); z-index: -1;
+    }
+    .sobre-right {}
+    .sobre-list { list-style: none; margin-top: 32px; }
+    .sobre-list li {
+      display: flex; align-items: flex-start; gap: 16px;
+      padding: 20px 0; border-bottom: 1px solid var(--line);
+      font-size: .9rem; line-height: 1.6; color: var(--ink2);
+    }
+    .sobre-list li::before {
+      content: '—'; color: var(--accent); flex-shrink: 0; margin-top: 2px;
+    }
+
+    /* ── CONTATO ── */
+    #contato {
+      background: var(--bg2); text-align: center;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .contato-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 5vw, 5rem); font-weight: 300; line-height: 1.1;
+      color: var(--ink); margin-bottom: 24px; max-width: 700px;
+    }
+    .contato-title em { font-style: italic; color: var(--accent); }
+    .contato-sub {
+      font-size: .95rem; font-weight: 300; color: var(--ink2);
+      margin-bottom: 48px; max-width: 480px; line-height: 1.7;
+    }
+    .contato-btns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+    .contato-info {
+      margin-top: 80px; display: flex; gap: 64px;
+      border-top: 1px solid var(--line); padding-top: 48px; flex-wrap: wrap; justify-content: center;
+    }
+    .c-item { text-align: center; }
+    .c-label { font-size: .7rem; letter-spacing: .15em; text-transform: uppercase; color: var(--ink2); }
+    .c-val { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--ink); margin-top: 6px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink); padding: 32px 80px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-weight: 600; color: var(--white); letter-spacing: .06em;
+    }
+    .footer-logo span { color: var(--accent); font-style: italic; }
+    footer p { font-size: .75rem; color: rgba(255,255,255,.3); letter-spacing: .06em; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp .7s ease forwards; opacity: 0; }
+    .delay-1 { animation-delay: .15s; }
+    .delay-2 { animation-delay: .3s; }
+    .delay-3 { animation-delay: .45s; }
+    .delay-4 { animation-delay: .6s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      #inicio { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { padding: 60px 24px 40px; }
+      .hero-right { height: 300px; }
+      .hero-badge { left: 16px; }
+      section { padding: 72px 24px; }
+      .areas-grid { grid-template-columns: 1fr 1fr; }
+      .projects-grid { grid-template-columns: 1fr 1fr; }
+      .project-card.featured { grid-column: span 2; }
+      #sobre { grid-template-columns: 1fr; padding: 60px 24px; }
+      .sobre-img { aspect-ratio: 16/9; }
+      footer { flex-direction: column; gap: 12px; text-align: center; padding: 24px; }
+    }
+    @media (max-width: 600px) {
+      .areas-grid { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .project-card.featured { grid-column: span 1; }
+      .hero-stats { gap: 24px; }
+      .contato-info { gap: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#inicio" class="nav-logo">Laura <span>Voss</span></a>
+    <ul class="nav-links">
+      <li><a href="#areas">Áreas</a></li>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+    </ul>
+    <a href="#contato" class="nav-cta">Contato</a>
+  </nav>
+
+  <!-- HERO -->
+  <section id="inicio">
+    <div class="hero-left">
+      <p class="hero-tag fade-up">Arquitetura & Design — Brasília, DF</p>
+      <h1 class="hero-title fade-up delay-1">
+        Espaços que<br><em>contam</em> a sua<br>história
+      </h1>
+      <p class="hero-desc fade-up delay-2">
+        Projetos autorais que unem funcionalidade, identidade e beleza — do interior de uma casa ao desenho de uma cidade.
+      </p>
+      <div class="hero-btns fade-up delay-3">
+        <a href="#projetos" class="btn-primary">Ver projetos →</a>
+        <a href="#contato" class="btn-ghost">Falar comigo</a>
+      </div>
+      <div class="hero-stats fade-up delay-4">
+        <div>
+          <div class="stat-val">120+</div>
+          <div class="stat-label">Projetos entregues</div>
+        </div>
+        <div>
+          <div class="stat-val">14</div>
+          <div class="stat-label">Anos de experiência</div>
+        </div>
+        <div>
+          <div class="stat-val">4</div>
+          <div class="stat-label">Prêmios nacionais</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-img-wrap">
+        <!-- imagem real pode substituir esse bloco -->
+        <div class="hero-img-placeholder">
+          <div style="font-size:4rem; opacity:.3">🏛</div>
+          <p style="margin-top:12px; opacity:.4; font-size:.85rem; letter-spacing:.08em;">Foto da arquiteta / projeto</p>
+        </div>
+      </div>
+      <div class="hero-badge">
+        <p>Última entrega</p>
+        <strong>Residência N</strong>
+        <p style="font-size:.72rem;color:#777;margin-top:2px">Interiores · 2025</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÁREAS DE ATUAÇÃO -->
+  <section id="areas">
+    <div class="section-tag">O que eu faço</div>
+    <h2 class="section-title">Áreas de <em>atuação</em></h2>
+    <p class="section-sub">Da escala do detalhe à escala urbana — cada projeto é pensado com rigor técnico e sensibilidade humana.</p>
+    <div class="areas-grid">
+      <div class="area-card">
+        <div class="area-icon">🪑</div>
+        <h3 class="area-name">Arquitetura de Interiores</h3>
+        <p class="area-desc">Design, otimização e decoração de espaços internos que expressam identidade e promovem bem-estar.</p>
+      </div>
+      <div class="area-card">
+        <div class="area-icon">🌿</div>
+        <h3 class="area-name">Paisagismo</h3>
+        <p class="area-desc">Planejamento e integração de áreas externas, jardins e espaços verdes com o ambiente construído.</p>
+      </div>
+      <div class="area-card">
+        <div class="area-icon">🏙</div>
+        <h3 class="area-name">Urbanismo</h3>
+        <p class="area-desc">Estudo, planejamento e desenho de cidades, mobilidade urbana e espaços públicos humanizados.</p>
+      </div>
+      <div class="area-card">
+        <div class="area-icon">🏛</div>
+        <h3 class="area-name">Patrimônio Histórico</h3>
+        <p class="area-desc">Restauro e conservação de edificações, preservando a memória e a identidade arquitetônica.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJETOS -->
+  <section id="projetos">
+    <div class="section-tag">Portfólio</div>
+    <h2 class="section-title" style="color:var(--white)">Projetos em <em>destaque</em></h2>
+    <p class="section-sub">Uma seleção de trabalhos que traduzem minha abordagem — técnica aliada à poesia do espaço.</p>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterProj(this,'all')">Todos</button>
+      <button class="filter-btn" onclick="filterProj(this,'interiores')">Interiores</button>
+      <button class="filter-btn" onclick="filterProj(this,'paisagismo')">Paisagismo</button>
+      <button class="filter-btn" onclick="filterProj(this,'urbanismo')">Urbanismo</button>
+      <button class="filter-btn" onclick="filterProj(this,'patrimônio')">Patrimônio</button>
+    </div>
+
+    <div class="projects-grid" id="projGrid">
+
+      <div class="project-card featured" data-cat="interiores">
+        <div class="proj-bg pc-1"></div>
+        <div class="proj-info">
+          <div class="proj-tag">Arquitetura de Interiores</div>
+          <div class="proj-name">Residência N — Lago Sul</div>
+          <div class="proj-year">Brasília · 2025</div>
+        </div>
+        <div class="proj-overlay">
+          <p style="color:rgba(255,255,255,.7);font-size:.85rem;font-weight:300;line-height:1.6">
+            Residência unifamiliar com integração total entre ambientes internos e jardim contemplativo.
+          </p>
+        </div>
+      </div>
+
+      <div class="project-card" data-cat="paisagismo">
+        <div class="proj-bg pc-2"></div>
+        <div class="proj-info">
+          <div class="proj-tag">Paisagismo</div>
+          <div class="proj-name">Jardim Suspenso — Noroeste</div>
+          <div class="proj-year">Brasília · 2024</div>
+        </div>
+        <div class="proj-overlay">
+          <p style="color:rgba(255,255,255,.7);font-size:.85rem;font-weight:300;line-height:1.6">
+            Terraço ajardinado em cobertura com espécies nativas do Cerrado.
+          </p>
+        </div>
+      </div>
+
+      <div class="project-card" data-cat="urbanismo">
+        <div class="proj-bg pc-3"></div>
+        <div class="proj-info">
+          <div class="proj-tag">Urbanismo</div>
+          <div class="proj-name">Praça Cívica — Revitalização</div>
+          <div class="proj-year">Goiânia · 2024</div>
+        </div>
+        <div class="proj-overlay">
+          <p style="color:rgba(255,255,255,.7);font-size:.85rem;font-weight:300;line-height:1.6">
+            Requalificação de espaço público com foco em mobilidade e convivência.
+          </p>
+        </div>
+      </div>
+
+      <div class="project-card" data-cat="patrimônio">
+        <div class="proj-bg pc-4"></div>
+        <div class="proj-info">
+          <div class="proj-tag">Patrimônio Histórico</div>
+          <div class="proj-name">Casarão Bueno — Restauro</div>
+          <div class="proj-year">Pirenópolis · 2023</div>
+        </div>
+        <div class="proj-overlay">
+          <p style="color:rgba(255,255,255,.7);font-size:.85rem;font-weight:300;line-height:1.6">
+            Restauro de edificação colonial do séc. XIX com adaptação para uso cultural.
+          </p>
+        </div>
+      </div>
+
+      <div class="project-card" data-cat="interiores">
+        <div class="proj-bg pc-5"></div>
+        <div class="proj-info">
+          <div class="proj-tag">Arquitetura de Interiores</div>
+          <div class="proj-name">Escritório Coletivo — Asa Norte</div>
+          <div class="proj-year">Brasília · 2023</div>
+        </div>
+        <div class="proj-overlay">
+          <p style="color:rgba(255,255,255,.7);font-size:.85rem;font-weight:300;line-height:1.6">
+            Espaço colaborativo com zoneamentos flexíveis e identidade visual forte.
+          </p>
+        </div>
+      </div>
+
+      <div class="project-card featured" data-cat="paisagismo">
+        <div class="proj-bg pc-6"></div>
+        <div class="proj-info">
+          <div class="proj-tag">Paisagismo</div>
+          <div class="proj-name">Parque Linear — Ceilândia</div>
+          <div class="proj-year">Brasília · 2022</div>
+        </div>
+        <div class="proj-overlay">
+          <p style="color:rgba(255,255,255,.7);font-size:.85rem;font-weight:300;line-height:1.6">
+            Corredor verde urbano de 1,2km integrando ciclovias, áreas de estar e vegetação nativa.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre">
+    <div class="sobre-img"></div>
+    <div class="sobre-right">
+      <div class="section-tag">Quem sou eu</div>
+      <h2 class="section-title">Laura <em>Voss</em>,<br>arquiteta e urbanista</h2>
+      <p style="font-size:.95rem;font-weight:300;line-height:1.75;color:var(--ink2);margin-top:16px;">
+        Formada pela UnB, com especialização em Patrimônio Histórico pelo IPHAN e mestrado em Urbanismo pela UFRJ. Minha prática atravessa escalas — do detalhe de uma maçaneta ao traçado de uma cidade.
+      </p>
+      <ul class="sobre-list">
+        <li>Registro no CAU/DF — A123456-9</li>
+        <li>Professora convidada no curso de Arquitetura e Urbanismo da UniCEUB</li>
+        <li>Membro da comissão de Patrimônio Histórico do IAB-DF</li>
+        <li>Prêmio IAB Nacional — Categoria Interiores 2022 e 2024</li>
+      </ul>
+      <a href="#contato" class="btn-primary" style="display:inline-block;margin-top:40px;">Iniciar um projeto →</a>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato">
+    <div class="section-tag" style="justify-content:center;">Vamos conversar</div>
+    <h2 class="contato-title">Tem um projeto em <em>mente</em>?</h2>
+    <p class="contato-sub">Conte-me sobre sua ideia — seja uma reforma, um novo espaço ou uma consultoria. Responderei em até 24h.</p>
+    <div class="contato-btns">
+      <a href="mailto:contato@lauravoss.arq.br" class="btn-primary">Enviar e-mail →</a>
+      <a href="https://wa.me/5561999999999" class="btn-ghost">WhatsApp</a>
+    </div>
+    <div class="contato-info">
+      <div class="c-item">
+        <div class="c-label">Email</div>
+        <div class="c-val">contato@lauravoss.arq.br</div>
+      </div>
+      <div class="c-item">
+        <div class="c-label">Telefone / WhatsApp</div>
+        <div class="c-val">(61) 9 9999-9999</div>
+      </div>
+      <div class="c-item">
+        <div class="c-label">Localização</div>
+        <div class="c-val">Brasília, DF — Brasil</div>
+      </div>
+      <div class="c-item">
+        <div class="c-label">Atendimento</div>
+        <div class="c-val">Seg–Sex · 9h às 18h</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Laura <span>Voss</span> — Arquitetura & Design</div>
+    <p>© 2025 · CAU/DF A123456-9 · Brasília, Brasil</p>
+  </footer>
+
+  <script>
+    // Filter projects
+    function filterProj(btn, cat) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.project-card').forEach(card => {
+        const show = cat === 'all' || card.dataset.cat === cat;
+        card.style.display = show ? '' : 'none';
+      });
+    }
+
+    // Intersection observer for fade-up on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.animation = 'fadeUp .7s ease forwards';
+          e.target.style.opacity = '0';
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.area-card, .project-card, .sobre-img, .sobre-right').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Shrink nav on scroll
+    window.addEventListener('scroll', () => {
+      document.querySelector('nav').style.padding = window.scrollY > 60 ? '12px 48px' : '20px 48px';
+    });
+  </script>
+</body>
+</html>
